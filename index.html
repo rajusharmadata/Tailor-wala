@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tailor Wala — stitching price list and a simple order book for measurements, delivery dates and advances.">
+<meta name="theme-color" content="#173f35">
+<title>Tailor Wala — Stitching Price List &amp; Order Book</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#order-form">Skip to order slip</a>
+
+<header class="shop-board">
+  <div class="board-inner">
+    <p class="board-small">Est. for the mohalla · Alteration &amp; stitching</p>
+    <h1>Tailor Wala</h1>
+    <p class="board-line">Bring the cloth, we take the <em>naap</em>. Shirt, kurta, blouse, pant — stitched to your measurement, ready on the date written on your slip.</p>
+    <div class="board-meta">
+      <span>Open Mon–Sat, 10 am – 8 pm</span>
+      <span>Delivery date confirmed on the slip</span>
+      <span>Advance taken, balance on delivery</span>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true"><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span><span>20</span><span>22</span><span>24</span><span>26</span><span>28</span><span>30</span><span>32</span><span>34</span><span>36</span><span>38</span><span>40</span><span>42</span></div>
+</header>
+
+<main class="layout">
+  <section class="ledger" aria-labelledby="price-heading">
+    <h2 id="price-heading">Stitching price list</h2>
+    <p class="note">Starting prices in rupees. Lining, piping, buttons and heavy embroidery work are charged extra — the masterji confirms the final amount before cutting.</p>
+    <table>
+      <thead><tr><th scope="col">Item</th><th scope="col">What is included</th><th scope="col" class="num">From</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
+      <tbody id="price-rows"></tbody>
+    </table>
+    <h3>Alterations</h3>
+    <ul class="alterations" id="alteration-list"></ul>
+    <p class="note">Urgent delivery (next day) is possible for alteration work only, if the cloth reaches the shop before noon.</p>
+  </section>
+
+  <section class="slip-wrap" aria-labelledby="slip-heading">
+    <form id="order-form" class="slip" novalidate>
+      <div class="slip-head">
+        <h2 id="slip-heading">Order slip</h2>
+        <span class="slip-no" id="next-slip">Slip no. —</span>
+      </div>
+      <p class="note">Fill this like the paper slip. It is saved in this browser only — nothing is sent anywhere.</p>
+
+      <label>Customer name
+        <input name="customer" autocomplete="name" required placeholder="e.g. Sunita Devi">
+      </label>
+      <label>Mobile number
+        <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile" pattern="[0-9+ -]{10,15}">
+      </label>
+      <label>Item to stitch
+        <select name="service" id="service-select" required></select>
+      </label>
+
+      <fieldset>
+        <legend>Measurements (inches)</legend>
+        <div class="measure-grid">
+          <label>Chest / bust <input name="chest" type="number" min="0" step="0.25" inputmode="decimal" placeholder="38"></label>
+          <label>Waist <input name="waist" type="number" min="0" step="0.25" inputmode="decimal" placeholder="32"></label>
+          <label>Length <input name="length" type="number" min="0" step="0.25" inputmode="decimal" placeholder="40"></label>
+          <label>Sleeve <input name="sleeve" type="number" min="0" step="0.25" inputmode="decimal" placeholder="24"></label>
+        </div>
+      </fieldset>
+
+      <div class="two">
+        <label>Delivery date <input name="delivery" type="date" required></label>
+        <label>Advance paid (₹) <input name="advance" type="number" min="0" step="10" inputmode="numeric" value="0"></label>
+      </div>
+      <label>Notes for masterji
+        <textarea name="notes" rows="2" placeholder="e.g. round neck, piping on sleeves, cloth is with lining"></textarea>
+      </label>
+
+      <p class="estimate" aria-live="polite" id="estimate"></p>
+      <p class="error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="book">Write this order in the book</button>
+    </form>
+  </section>
+</main>
+
+<section class="book-section" aria-labelledby="book-heading">
+  <div class="book-head">
+    <h2 id="book-heading">Order book</h2>
+    <label class="search">Search orders
+      <input id="search" type="search" placeholder="Name, mobile or slip no.">
+    </label>
+    <label>Status
+      <select id="status-filter">
+        <option value="">All</option><option>Booked</option><option>Cutting</option>
+        <option>Stitching</option><option>Ready</option><option>Delivered</option>
+      </select>
+    </label>
+  </div>
+  <p id="book-summary" class="note" aria-live="polite"></p>
+  <div id="orders"></div>
+</section>
+
+<footer>
+  <p>Tailor Wala — a small static web app by Raju Sharma. Prices on this page are sample starting prices; edit <code>app.js</code> to put your shop’s real rates.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

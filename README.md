@@ -1,16 +1,35 @@
-# Tailor-wala
+# Tailor Wala
 
-Tailor-wala project by Raju Sharma. This repository is currently a placeholder — code and documentation will be added as the project develops.
+A small tailor-shop web app: stitching price list, alteration rates, and an
+order book where each order slip records the customer, measurements
+(chest/waist/length/sleeve), delivery date, advance paid and balance due.
+Orders move Booked → Cutting → Stitching → Ready → Delivered and are saved
+in the browser's `localStorage` — there is no backend and nothing is sent
+anywhere.
 
-## 🛠️ Tech Stack
+Prices in `app.js` are sample starting prices; edit the `SERVICES` and
+`ALTERATIONS` lists to a real shop's rates.
 
-- **Status:** Work in progress
+## Run it
 
-## 📌 Notes
+No build step and no dependencies — open `index.html`, or serve the folder:
 
-README and tech stack will be updated once the project code lands.
+```bash
+npx serve .
+```
 
-## 👤 Author
+## Deploy
+
+Static site, root directory = repository root, no build command, output =
+root. Works as-is on Vercel/Netlify/GitHub Pages.
+
+## Files
+
+- `index.html` — page structure (price ledger, order slip, order book)
+- `styles.css` — shop-board / measuring-tape styling
+- `app.js` — prices, order logic, localStorage persistence
+
+## Author
 
 **Raju Sharma** — B.Tech CSE '27, Delhi, India
 
